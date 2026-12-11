@@ -1,0 +1,377 @@
+/*
+  EasyShop theme
+  --------------
+  The page components were first written for a dark UI (bg-zinc-900 cards,
+  text-zinc-300 copy, ...). The rules below map those classes onto a clean
+  white storefront by default and onto a dark navy look when <html> has .dark.
+
+  Colours
+    paper   #ffffff   page background
+    sunk    #f3f9fb   inputs, image wells, secondary panels
+    line    #ededed / #dcdcdc
+    ink     #222222   main text
+    accent  #008ecc   sky blue (see --color-red-* in index.css)
+    navy    #212844   banners
+*/
+
+:root {
+    --paper: #ffffff;
+    --card: #ffffff;
+    --sunk: #f3f9fb;
+    --line: #ededed;
+    --line-strong: #dcdcdc;
+    --ink: #222222;
+    --ink-2: #4b4b4b;
+    --ink-3: #6b6b6b;
+    --clay: #008ecc;
+    --clay-dark: #006b9a;
+    color-scheme: light;
+}
+
+html.dark {
+    --paper: #0d1321;
+    --card: #141c2e;
+    --sunk: #1b2539;
+    --line: #243049;
+    --line-strong: #2f3d5a;
+    --ink: #eef3fa;
+    --ink-2: #c3cddd;
+    --ink-3: #8f9bb3;
+    --clay: #33a5d6;
+    --clay-dark: #008ecc;
+    color-scheme: dark;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+}
+
+h4,
+h5,
+h6 {
+    letter-spacing: -0.005em;
+}
+
+::selection {
+    background: #cce9f5;
+    color: #222222;
+}
+
+/* ---------- surfaces ---------- */
+
+.bg-zinc-950 {
+    background-color: var(--paper) !important;
+    background-image: none !important;
+    color: var(--ink) !important;
+}
+
+.bg-zinc-900,
+.bg-zinc-900\/60,
+.bg-white {
+    background-color: var(--card) !important;
+    border-color: var(--line) !important;
+    color: var(--ink) !important;
+}
+
+.bg-zinc-800,
+.bg-zinc-800\/80,
+.bg-zinc-800\/60,
+.bg-zinc-800\/50,
+.bg-zinc-800\/30,
+.bg-zinc-100,
+.bg-zinc-50,
+.bg-zinc-50\/50 {
+    background-color: var(--sunk) !important;
+    color: var(--ink) !important;
+}
+
+.hover\:bg-zinc-700:hover,
+.hover\:bg-zinc-200:hover,
+.hover\:bg-zinc-100:hover,
+.hover\:bg-zinc-800\/30:hover {
+    background-color: var(--line) !important;
+}
+
+/* soft, low shadows */
+.shadow-sm,
+.shadow-xs,
+.shadow-md {
+    box-shadow: 0 1px 3px rgba(0, 40, 70, 0.06) !important;
+}
+
+.shadow-lg,
+.hover\:shadow-lg:hover,
+.shadow-xl,
+.shadow-2xl {
+    box-shadow: 0 10px 30px -12px rgba(0, 60, 100, 0.22) !important;
+}
+
+html.dark .shadow-sm,
+html.dark .shadow-xs,
+html.dark .shadow-md,
+html.dark .shadow-lg,
+html.dark .hover\:shadow-lg:hover {
+    box-shadow: none !important;
+}
+
+/* ---------- borders ---------- */
+
+.border-zinc-800,
+.border-zinc-800\/80,
+.border-zinc-800\/60,
+.border-zinc-200,
+.border-zinc-100,
+.border-zinc-900 {
+    border-color: var(--line) !important;
+}
+
+.border-zinc-700,
+.border-zinc-700\/60,
+.border-zinc-300,
+.hover\:border-zinc-300:hover,
+.hover\:border-zinc-700:hover {
+    border-color: var(--line-strong) !important;
+}
+
+/* ---------- text ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.text-zinc-950,
+.text-zinc-900,
+.text-zinc-800,
+.text-zinc-100,
+.text-zinc-200 {
+    color: var(--ink) !important;
+}
+
+.text-white {
+    color: var(--ink) !important;
+}
+
+.text-zinc-700,
+.text-zinc-300,
+.text-zinc-600 {
+    color: var(--ink-2) !important;
+}
+
+.text-zinc-400,
+.text-zinc-500 {
+    color: var(--ink-3) !important;
+}
+
+.hover\:text-white:hover,
+.hover\:text-zinc-300:hover {
+    color: var(--ink) !important;
+}
+
+/* white text on solid accent buttons must stay white (higher specificity
+   than the .text-white rule above, so keep both selectors compound) */
+:is(.bg-red-500, .bg-red-600, .bg-red-700, .bg-purple-500, .bg-purple-600, .bg-emerald-500, .bg-emerald-600).text-white,
+:is(.bg-red-500, .bg-red-600, .bg-red-700, .bg-purple-500, .bg-purple-600, .bg-emerald-500, .bg-emerald-600) .text-white {
+    color: #fffaf4 !important;
+}
+
+/* ---------- form controls ---------- */
+
+input,
+select,
+textarea {
+    min-width: 0;
+    background-color: var(--card) !important;
+    color: var(--ink) !important;
+    border-color: var(--line-strong) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--ink-3) !important;
+    opacity: 0.8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--clay) !important;
+}
+
+select option {
+    background-color: var(--card) !important;
+    color: var(--ink) !important;
+}
+
+/* ---------- tables ---------- */
+
+tr:hover {
+    background-color: var(--sunk) !important;
+}
+
+th {
+    font-weight: 600;
+}
+
+/* ---------- status badges ---------- */
+
+.bg-red-500\/10,
+.bg-red-500\/15,
+.bg-red-500\/20,
+.bg-red-500\/30,
+.bg-red-50,
+.bg-red-100 {
+    background-color: #e6f4fa !important;
+    border-color: #b3def1 !important;
+    color: #006b9a !important;
+}
+
+.bg-green-500\/10,
+.bg-green-500\/20,
+.bg-emerald-500\/20,
+.bg-emerald-50,
+.bg-emerald-100 {
+    background-color: #eef4ec !important;
+    border-color: #c4d8c2 !important;
+    color: #3d6845 !important;
+}
+
+.bg-amber-500\/25,
+.bg-amber-500\/30,
+.bg-amber-50,
+.bg-amber-100 {
+    background-color: #fbf4e2 !important;
+    border-color: #ead7a4 !important;
+    color: #8a6312 !important;
+}
+
+html.dark .bg-red-500\/10,
+html.dark .bg-red-500\/15,
+html.dark .bg-red-500\/20,
+html.dark .bg-red-50,
+html.dark .bg-red-100 {
+    background-color: rgba(51, 165, 214, 0.14) !important;
+    border-color: rgba(51, 165, 214, 0.35) !important;
+    color: #66bce0 !important;
+}
+
+html.dark .bg-emerald-500\/20,
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-100 {
+    background-color: rgba(127, 164, 135, 0.14) !important;
+    border-color: rgba(127, 164, 135, 0.35) !important;
+    color: #a9c4ae !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-100 {
+    background-color: rgba(214, 170, 72, 0.14) !important;
+    border-color: rgba(214, 170, 72, 0.35) !important;
+    color: #e2c27a !important;
+}
+
+/* ---------- nav & footer ---------- */
+
+nav {
+    background-color: var(--paper) !important;
+    border-color: var(--line) !important;
+}
+
+footer {
+    position: relative;
+    overflow: hidden;
+    background-color: #008ecc !important;
+    border-color: #008ecc !important;
+    color: #ffffff !important;
+}
+
+html.dark footer {
+    background-color: #0a3d5c !important;
+    border-color: var(--line) !important;
+}
+
+footer h2,
+footer h3,
+footer a,
+footer .text-white,
+footer .text-zinc-400,
+footer .text-zinc-500 {
+    color: #ffffff !important;
+}
+
+footer .text-zinc-400,
+footer .text-zinc-500 {
+    opacity: 0.85;
+}
+
+footer input {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+footer input::placeholder {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* the navy promo banner keeps its own colours in both modes */
+.promo-banner,
+.promo-banner * {
+    color: #ffffff !important;
+}
+
+.promo-banner .promo-accent {
+    color: #66bce0 !important;
+}
+
+/* ---------- misc ---------- */
+
+img,
+video {
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--paper);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border: 2px solid var(--paper);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-3);
+}
+
+@media (max-width: 639px) {
+    table {
+        font-size: 0.8125rem;
+    }
+}
